@@ -2,6 +2,7 @@
   "server": {
     "base_url": "http://localhost:8080",
     "ingest_endpoint": "/api/v1/telemetry/ingest",
+    "api_key": "ef_gw_live_8f3a9c72e4b10852d6a71e",
     "timeout_seconds": 5,
     "retry_attempts": 3,
     "retry_delay_seconds": 1.0

@@ -44,6 +44,8 @@ class TelemetryHttpClient:
             "Accept": "application/json",
             "User-Agent": "NERDC-Elephant-Fence-Gateway-Simulator/1.0",
         })
+        if getattr(self.config, 'api_key', None):
+            self.session.headers["X-Gateway-Key"] = self.config.api_key
 
     def is_backend_online(self) -> bool:
         """Pings backend base URL to check connectivity."""

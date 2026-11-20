@@ -19,6 +19,7 @@ except ImportError:
 class ServerConfig:
     base_url: str = "http://localhost:8080"
     ingest_endpoint: str = "/api/v1/telemetry/ingest"
+    api_key: str = "ef_gw_live_8f3a9c72e4b10852d6a71e"
     timeout_seconds: int = 5
     retry_attempts: int = 3
     retry_delay_seconds: float = 1.0
@@ -111,6 +112,7 @@ def load_config(config_path: Optional[Path] = None) -> AppConfig:
     server = ServerConfig(
         base_url=server_data.get("base_url", "http://localhost:8080"),
         ingest_endpoint=server_data.get("ingest_endpoint", "/api/v1/telemetry/ingest"),
+        api_key=server_data.get("api_key", "ef_gw_live_8f3a9c72e4b10852d6a71e"),
         timeout_seconds=server_data.get("timeout_seconds", 5),
         retry_attempts=server_data.get("retry_attempts", 3),
         retry_delay_seconds=server_data.get("retry_delay_seconds", 1.0),
